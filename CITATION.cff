@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: If you use this work, please cite it as below.
+title: Goods Lift Control
+abstract: >-
+  Firmware for a small goods lift on an Arduino Uno: a call queue, door interlocks, soft starts, an overload input and an emergency stop on a hardware interrupt, tested on a simulated board.
+authors:
+  - family-names: Adjei
+    given-names: Isaac
+    orcid: "https://orcid.org/0009-0001-8298-5098"
+    affiliation: Aston University
+    website: https://isaacadjei.me
+version: 1.0.0
+date-released: "2026-12-25"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25856758
+    description: Archive of every release on Zenodo
+repository-code: https://github.com/zaccesss/goods-lift-control
+url: https://isaacadjei.me/projects/goods-lift
+license: MIT
+type: software
+keywords:
+  - arduino
+  - avr
+  - embedded systems
+  - goods lift
+  - interlock
+  - state machine

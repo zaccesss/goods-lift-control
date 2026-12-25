@@ -1,0 +1,50 @@
+name: Feature request
+description: Something the lift could do
+title: "feat: "
+labels: ["enhancement"]
+assignees:
+  - zaccesss
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should it do?
+      description: "Describe it from the point of view of the person using the lift."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful?
+      description: "What is hard or missing today?"
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part does it touch?
+      description: "Pick the main one."
+      options:
+        - "Rules (`src/lift.cpp`)"
+        - "Pins, interrupts or display (`src/main.cpp`, `src/lcd.cpp`)"
+        - "Tests"
+        - "Wiring or documentation"
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: What happens when it goes wrong?
+      description: "A broken wire, a stuck button, an emergency stop halfway through."
+    validations:
+      required: true
+  - type: dropdown
+    id: ai-use
+    attributes:
+      label: AI use
+      description: "Required. Did AI help you find, test or check this? Write the title and description yourself either way. See the [AI policy](https://github.com/zaccesss/ai-policy). Dictation, translation and spelling tools do not count."
+      options:
+        - No AI was used
+        - "Yes: AI helped me find, test or check it"
+    validations:
+      required: true
