@@ -1,0 +1,68 @@
+name: Bug report
+description: The firmware or a test does something it should not
+title: "fix: "
+labels: ["bug"]
+assignees:
+  - zaccesss
+body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      description: "Pick the closest one."
+      options:
+        - Real board
+        - Simulated board (make test-board)
+        - Rules on a computer (make test-rules)
+        - In the browser on isaacadjei.me
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: "Include the display text, which call lights are on and whether the cabin was moving."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: "A link to the line in docs/design.md helps if there is one."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to repeat it
+      description: "Start from power-on and say which inputs you changed and when."
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "The release or the commit, such as v1.0.0."
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware
+      description: "For a real board: the board, the motor driver, the display and anything wired differently from docs/wiring.md."
+    validations:
+      required: false
+  - type: dropdown
+    id: ai-use
+    attributes:
+      label: AI use
+      description: "Required. Did AI help you find, test or check this? Write the title and description yourself either way. See the [AI policy](https://github.com/zaccesss/ai-policy). Dictation, translation and spelling tools do not count."
+      options:
+        - No AI was used
+        - "Yes: AI helped me find, test or check it"
+    validations:
+      required: true

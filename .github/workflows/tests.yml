@@ -1,0 +1,43 @@
+name: Tests
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  firmware:
+    name: Build and test the firmware
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Install the AVR compiler and the simulator
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends gcc-avr avr-libc libsimavr-dev libelf-dev
+      - name: Build
+        run: make
+      - name: Test the rules
+        run: make test-rules
+      - name: Test the program on a simulated board
+        run: make test-board
+
+  markdown:
+    name: Lint markdown files
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Run markdownlint
+        uses: DavidAnson/markdownlint-cli2-action@v24.1.0
+        with:
+          globs: '**/*.md'
+          config: '.markdownlint.json'

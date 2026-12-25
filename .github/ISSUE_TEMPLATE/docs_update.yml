@@ -1,0 +1,38 @@
+name: Docs update
+description: The README, the wiring or another note is wrong or unclear
+title: "docs: "
+labels: ["documentation"]
+assignees:
+  - zaccesss
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which file and section?
+      description: "Such as docs/wiring.md, The motor."
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong or missing?
+      description: "Quote the line if you can."
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What should it say?
+      description: "A rough idea is enough."
+    validations:
+      required: false
+  - type: dropdown
+    id: ai-use
+    attributes:
+      label: AI use
+      description: "Required. Did AI help you find, test or check this? Write the title and description yourself either way. See the [AI policy](https://github.com/zaccesss/ai-policy). Dictation, translation and spelling tools do not count."
+      options:
+        - No AI was used
+        - "Yes: AI helped me find, test or check it"
+    validations:
+      required: true

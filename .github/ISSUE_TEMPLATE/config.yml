@@ -1,0 +1,15 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: A fault that could leave the motor running
+    url: https://github.com/zaccesss/goods-lift-control/security/advisories/new
+    about: Report it privately, never in a public issue.
+  - name: A question about building it
+    url: https://github.com/zaccesss/goods-lift-control/blob/main/SUPPORT.md
+    about: The common questions and how to reach me.
+  - name: Prefer the website?
+    url: https://isaacadjei.me/contact
+    about: Reach me through my contact page instead.
+  - name: AI policy
+    url: https://github.com/zaccesss/ai-policy
+    about: How AI may and may not be used in issues and pull requests here.
